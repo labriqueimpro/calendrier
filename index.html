@@ -1,10 +1,8 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <meta name="theme-color" content="#0f1720">
     <meta name="description" content="Un calendrier de l'Avent rempli de 24 surprises pour mon amour.">
 
@@ -16,31 +14,19 @@
 
 <body>
 
-    <div id="snow-container" aria-hidden="true"></div>
-    <div id="fireworks" aria-hidden="true"></div>
-
     <header class="hero">
-
-        <div class="badge">
-            🎄 Noël 2026
-        </div>
+        <div class="badge">🎄 Noël 2026</div>
 
         <h1>Pour Mon Amour</h1>
 
-        <p class="subtitle">
-            24 surprises préparées rien que pour toi ❤️
-        </p>
+        <p class="subtitle">24 surprises préparées rien que pour toi ❤️</p>
 
-        <p class="hero-note">
-            Chaque jour réserve une petite surprise...
-        </p>
-
+        <p class="hero-note">Chaque jour réserve une petite surprise...</p>
     </header>
 
     <main>
 
-        <section class="progress-container"
-                 aria-label="Progression du calendrier">
+        <section class="progress-container" aria-label="Progression du calendrier">
 
             <div class="progress-text">
                 <span id="openedCount">0</span>
@@ -48,81 +34,49 @@
             </div>
 
             <div class="progress-bar"
+                 id="progressBar"
                  role="progressbar"
                  aria-label="Cadeaux ouverts"
                  aria-valuemin="0"
                  aria-valuemax="24"
-                 aria-valuenow="0"
-                 id="progressBar">
-
+                 aria-valuenow="0">
                 <div id="progressFill"></div>
-
             </div>
 
-            <p id="progressMessage">
-                L'aventure commence... ✨
-            </p>
+            <p id="progressMessage">L'aventure commence... ✨</p>
 
         </section>
 
-        <section
-            id="calendar"
-            class="calendar"
-            aria-label="Calendrier de l'Avent">
+        <section id="calendar" class="calendar" aria-label="Calendrier de l'Avent"></section>
 
-        </section>
-
-        <p class="footer-message">
-            Fait avec tout mon amour ❤️
-        </p>
+        <p class="footer-message">Fait avec tout mon amour ❤️</p>
 
     </main>
 
     <!-- Fenêtre des cadeaux -->
-
-    <div
-        class="modal"
-        id="modal"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="modalTitle"
-        aria-hidden="true">
+    <div class="modal"
+         id="modal"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="modalTitle"
+         aria-hidden="true">
 
         <div class="card">
+            <div class="gift-icon" aria-hidden="true">🎁</div>
 
-            <div class="gift-icon" aria-hidden="true">
-                🎁
-            </div>
-
-            <div class="modal-date">
-                ✨ Une surprise pour toi ✨
-            </div>
+            <div class="modal-date">✨ Une surprise pour toi ✨</div>
 
             <h2 id="modalTitle"></h2>
 
-            <div
-                id="modalMessage"
-                class="message">
-            </div>
+            <div id="modalMessage" class="message"></div>
 
-            <button
-                id="closeModal"
-                type="button">
-                Fermer ❤️
-            </button>
-
+            <button id="closeModal" type="button">Fermer ❤️</button>
         </div>
 
     </div>
 
-    <!-- Message cadeau verrouillé -->
-
-    <div
-        class="toast"
-        id="toast"
-        role="status"
-        aria-live="polite">
-    </div>
+    <!-- Message « cadeau verrouillé » -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 </body>
 </html>
