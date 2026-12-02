@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Pour Mon Amour ❤️</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="snow-container"></div>
+<div id="fireworks"></div>
+
+<header class="hero">
+
+    <div class="badge">
+        🎄 Noël 2026
+    </div>
+
+    <h1>Pour Mon Amour</h1>
+
+    <p>
+        24 surprises préparées rien que pour toi
+    </p>
+
+</header>
+
+<div class="progress-container">
+
+    <div class="progress-text">
+        <span id="openedCount">0</span>/24 cadeaux ouverts
+    </div>
+
+    <div class="progress-bar">
+        <div id="progressFill"></div>
+    </div>
+
+</div>
+
+<div id="calendar" class="calendar"></div>
+
+<div class="modal" id="modal">
+
+    <div class="card">
+
+        <div class="gift-icon">
+            🎁
+        </div>
+
+        <h2 id="modalTitle"></h2>
+
+        <div id="modalMessage" class="message"></div>
+
+        <button onclick="closeModal()">
+            Fermer
+        </button>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
