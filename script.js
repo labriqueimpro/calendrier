@@ -1,4 +1,3 @@
-
 "use strict";
 
 const CALENDAR_YEAR = 2026;
@@ -31,59 +30,63 @@ const messages = {
     24: "Regarder les étoiles ensemble 🌌"
 };
 
-// =====================================
-// DATE ACTUELLE
-// =====================================
+const calendar = document.getElementById("calendar");
+const modal = document.getElementById("modal");
 
-// On utilise la date locale du navigateur.
+let renderedDay = -1;
+let lastFocused = null;
+
+// =====================================
+// DATE : dernier jour ouvrable
+// =====================================
+// Utilise la date de l'appareil (heure locale).
+
 function getCurrentAdventDay() {
-
     const now = new Date();
+    const year = now.getFullYear();
 
-    // Pas encore décembre 2026
-    if (now.getFullYear() < CALENDAR_YEAR) return 0;
+    if (year < CALENDAR_YEAR) return 0;            // avant 2026 : tout est fermé
+    if (year > CALENDAR_YEAR) return TOTAL_DAYS;   // après 2026 : tout est ouvert
+    if (now.getMonth() < 11) return 0;             // avant décembre
 
-    // Année précédente ou mois avant décembre
-    if (
-        now.getFullYear() > CALENDAR_YEAR ||
-        now.getMonth() > 11
-    ) return 24;
-
-    if (now.getMonth() < 11) return 0;
-
-    return Math.min(now.getDate(), 24);
+    return Math.min(now.getDate(), TOTAL_DAYS);    // décembre : jusqu'à aujourd'hui
 }
-
-// =====================================
-// VERIFICATION OBLIGATOIRE
-// =====================================
 
 function isUnlocked(day) {
-    return (
-        Number.isInteger(day) &&
-        day >= 1 &&
-        day <= getCurrentAdventDay()
-    );
+    return Number.isInteger(day) && day >= 1 && day <= getCurrentAdventDay();
 }
 
 // =====================================
-// MESSAGES
+// STOCKAGE
+// =====================================
+
+function isOpened(day) {
+    try {
+        return localStorage.getItem("gift-" + day) === "true";
+    } catch {
+        return false;
+    }
+}
+
+function saveGift(day) {
+    try {
+        localStorage.setItem("gift-" + day, "true");
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+// =====================================
+// MESSAGE « PATIENCE »
 // =====================================
 
 function showToast(message) {
-
     const toast = document.getElementById("toast");
-
-    if (!toast) {
-        alert(message);
-        return;
-    }
 
     toast.textContent = message;
     toast.classList.add("visible");
 
     clearTimeout(window.toastTimeout);
-
     window.toastTimeout = setTimeout(() => {
         toast.classList.remove("visible");
     }, 3000);
@@ -93,166 +96,113 @@ function showToast(message) {
 // CALENDRIER
 // =====================================
 
-const calendar = document.getElementById("calendar");
+function renderDay(box, day) {
+    box.className = "day";
+    box.removeAttribute("aria-disabled");
+
+    if (!isUnlocked(day)) {
+        // Pas de "disabled" : le clic doit pouvoir afficher le message
+        box.classList.add("locked");
+        box.setAttribute("aria-disabled", "true");
+        box.setAttribute("aria-label", `Jour ${day}, verrouillé`);
+        box.innerHTML = `
+            <span class="day-number">${day}</span>
+            <span class="day-icon" aria-hidden="true">🔒</span>
+        `;
+        return;
+    }
+
+    const opened = isOpened(day);
+
+    box.classList.add(opened ? "opened" : "available");
+    box.setAttribute(
+        "aria-label",
+        opened ? `Jour ${day}, déjà ouvert` : `Jour ${day}, à ouvrir`
+    );
+    box.innerHTML = `
+        <span class="day-number">${day}</span>
+        <span class="day-icon" aria-hidden="true">${opened ? "🎄" : "🎁"}</span>
+    `;
+}
 
 function createCalendar() {
-
+    renderedDay = getCurrentAdventDay();
     calendar.innerHTML = "";
 
     for (let day = 1; day <= TOTAL_DAYS; day++) {
-
-        const unlocked = isUnlocked(day);
-
         const box = document.createElement("button");
-
         box.type = "button";
-        box.className = "day";
-
         box.dataset.day = day;
+        box.style.animationDelay = (day * 0.03) + "s";
 
-        if (unlocked) {
+        renderDay(box, day);
 
-            box.disabled = false;
-
-            box.classList.add("available");
-
-            box.innerHTML = `
-                <span class="day-number">${day}</span>
-                <span class="day-icon">
-                    ${isOpened(day) ? "🎄" : "🎁"}
-                </span>
-            `;
-
-        } else {
-
-            // VERROUILLAGE REEL
-            box.disabled = true;
-
-            box.classList.add("locked");
-
-            box.innerHTML = `
-                <span class="day-number">${day}</span>
-                <span class="day-icon">🔒</span>
-            `;
-        }
-
-        box.addEventListener("click", () => {
-            openGift(day, box);
-        });
-
+        box.addEventListener("click", () => openGift(day, box));
         calendar.appendChild(box);
     }
 
     updateProgress();
 }
 
-// =====================================
-// STOCKAGE
-// =====================================
-
-function isOpened(day) {
-
-    try {
-        return localStorage.getItem("gift-" + day) === "true";
-    } catch {
-        return false;
-    }
-}
-
-function saveGift(day) {
-
-    try {
-        localStorage.setItem("gift-" + day, "true");
-    } catch (error) {
-        console.error(error);
+// Recrée le calendrier si le jour a changé (minuit, retour sur l'onglet...)
+function refreshIfDayChanged() {
+    if (getCurrentAdventDay() !== renderedDay) {
+        createCalendar();
     }
 }
 
 // =====================================
-// OUVERTURE
+// OUVERTURE / FERMETURE
 // =====================================
 
-function openGift(day, card) {
+function openGift(day, box) {
 
-    // Deuxième vérification indépendante
-    // Même si quelqu'un tente de déclencher le clic manuellement.
-
+    // Vérification faite à chaque clic, avec l'heure actuelle
     if (!isUnlocked(day)) {
-
         showToast(
             `Patience mon amour ❤️ Le cadeau ${day} sera disponible le ${day} décembre !`
         );
-
         return;
     }
 
     if (!messages[day]) return;
 
     saveGift(day);
+    renderDay(box, day);
 
-    card.classList.remove("available");
-    card.classList.add("opened");
+    document.getElementById("modalTitle").textContent = "Jour " + day + " ❤️";
+    document.getElementById("modalMessage").textContent = messages[day];
 
-    card.innerHTML = `
-        <span class="day-number">${day}</span>
-        <span class="day-icon">🎄</span>
-    `;
-
-    document.getElementById("modalTitle").textContent =
-        "Jour " + day + " ❤️";
-
-    document.getElementById("modalMessage").textContent =
-        messages[day];
-
-    const modal = document.getElementById("modal");
-
-    modal.style.display = "flex";
+    lastFocused = box;
+    modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
-
     document.body.classList.add("modal-open");
+    document.getElementById("closeModal").focus();
 
     updateProgress();
+    explode(box);
 
-    explode(card);
-
-    if (day === 24) {
+    if (day === TOTAL_DAYS) {
         launchFireworks();
     }
 }
 
-// =====================================
-// FERMETURE
-// =====================================
-
 function closeModal() {
-
-    const modal = document.getElementById("modal");
-
-    modal.style.display = "none";
+    modal.classList.remove("open");
     modal.setAttribute("aria-hidden", "true");
-
     document.body.classList.remove("modal-open");
+
+    if (lastFocused) lastFocused.focus();
 }
 
-document.getElementById("closeModal").addEventListener(
-    "click",
-    closeModal
-);
+document.getElementById("closeModal").addEventListener("click", closeModal);
 
-document.getElementById("modal").addEventListener(
-    "click",
-    event => {
-        if (event.target.id === "modal") {
-            closeModal();
-        }
-    }
-);
+modal.addEventListener("click", event => {
+    if (event.target === modal) closeModal();
+});
 
 document.addEventListener("keydown", event => {
-    if (
-        event.key === "Escape" &&
-        document.getElementById("modal").style.display === "flex"
-    ) {
+    if (event.key === "Escape" && modal.classList.contains("open")) {
         closeModal();
     }
 });
@@ -261,66 +211,64 @@ document.addEventListener("keydown", event => {
 // PROGRESSION
 // =====================================
 
-function updateProgress() {
+function getProgressMessage(count) {
+    if (count === 0) return "L'aventure commence... ✨";
+    if (count < 6) return "Un joli début ❤️";
+    if (count < 12) return "Quelle belle aventure ! 🎄";
+    if (count < 18) return "Plus de la moitié, continue ! ✨";
+    if (count < 24) return "Presque arrivés au bout... 🎁";
+    return "Tous les cadeaux sont ouverts. Je t'aime ! ❤️";
+}
 
+function updateProgress() {
     let count = 0;
 
-    for (let day = 1; day <= 24; day++) {
-
-        if (isUnlocked(day) && isOpened(day)) {
-            count++;
-        }
+    for (let day = 1; day <= TOTAL_DAYS; day++) {
+        if (isUnlocked(day) && isOpened(day)) count++;
     }
 
-    const percentage = count / 24 * 100;
-
     document.getElementById("openedCount").textContent = count;
-
-    document.getElementById("progressFill").style.width =
-        percentage + "%";
-
-    document.getElementById("progressBar").setAttribute(
-        "aria-valuenow",
-        count
-    );
+    document.getElementById("progressFill").style.width = (count / TOTAL_DAYS * 100) + "%";
+    document.getElementById("progressBar").setAttribute("aria-valuenow", count);
+    document.getElementById("progressMessage").textContent = getProgressMessage(count);
 }
 
 // =====================================
-// EXPLOSION
+// ÉTINCELLES
 // =====================================
 
-function explode(element) {
-
-    const rect = element.getBoundingClientRect();
-
-    const x = rect.left + rect.width / 2;
-    const y = rect.top + rect.height / 2;
-
-    for (let i = 0; i < 30; i++) {
-
+function burst(x, y, particles, minDistance, spread) {
+    for (let i = 0; i < particles; i++) {
         const spark = document.createElement("div");
-
         spark.className = "spark";
-
         spark.style.left = x + "px";
         spark.style.top = y + "px";
 
         const angle = Math.random() * Math.PI * 2;
-        const distance = 50 + Math.random() * 100;
+        const distance = minDistance + Math.random() * spread;
 
-        spark.style.setProperty(
-            "--x",
-            Math.cos(angle) * distance + "px"
-        );
-
-        spark.style.setProperty(
-            "--y",
-            Math.sin(angle) * distance + "px"
-        );
+        spark.style.setProperty("--x", Math.cos(angle) * distance + "px");
+        spark.style.setProperty("--y", Math.sin(angle) * distance + "px");
 
         document.body.appendChild(spark);
-
         setTimeout(() => spark.remove(), 1500);
+    }
+}
+
+function explode(element) {
+    const rect = element.getBoundingClientRect();
+    burst(rect.left + rect.width / 2, rect.top + rect.height / 2, 30, 50, 100);
+}
+
+function launchFireworks() {
+    for (let i = 0; i < 20; i++) {
+        setTimeout(() => {
+            burst(
+                Math.random() * window.innerWidth,
+                Math.random() * window.innerHeight,
+                35, 80, 120
+            );
+        }, i * 250);
     }
 }
 
@@ -329,68 +277,17 @@ function explode(element) {
 // =====================================
 
 function createSnow() {
+    if (document.hidden) return;
 
     const snow = document.createElement("div");
-
     snow.className = "snowflake";
-
-    snow.textContent = ["❄", "✧", "•"][
-        Math.floor(Math.random() * 3)
-    ];
-
+    snow.textContent = ["❄", "✧", "•"][Math.floor(Math.random() * 3)];
     snow.style.left = Math.random() * 100 + "vw";
-
     snow.style.fontSize = 10 + Math.random() * 20 + "px";
-
     snow.style.animationDuration = 5 + Math.random() * 10 + "s";
 
     document.body.appendChild(snow);
-
     setTimeout(() => snow.remove(), 15000);
-}
-
-// =====================================
-// FEUX D'ARTIFICE
-// =====================================
-
-function launchFireworks() {
-
-    for (let i = 0; i < 20; i++) {
-
-        setTimeout(() => {
-
-            const x = Math.random() * window.innerWidth;
-            const y = Math.random() * window.innerHeight;
-
-            for (let j = 0; j < 35; j++) {
-
-                const spark = document.createElement("div");
-
-                spark.className = "spark";
-
-                spark.style.left = x + "px";
-                spark.style.top = y + "px";
-
-                const angle = Math.random() * Math.PI * 2;
-                const distance = 80 + Math.random() * 120;
-
-                spark.style.setProperty(
-                    "--x",
-                    Math.cos(angle) * distance + "px"
-                );
-
-                spark.style.setProperty(
-                    "--y",
-                    Math.sin(angle) * distance + "px"
-                );
-
-                document.body.appendChild(spark);
-
-                setTimeout(() => spark.remove(), 1500);
-            }
-
-        }, i * 250);
-    }
 }
 
 // =====================================
@@ -399,9 +296,12 @@ function launchFireworks() {
 
 createCalendar();
 
-if (!window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-).matches) {
+setInterval(refreshIfDayChanged, 60 * 1000);
 
-    setInterval(createSnow, 250);
+document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) refreshIfDayChanged();
+});
+
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    setInterval(createSnow, 350);
 }
