@@ -1,354 +1,714 @@
-:root{
-    --bg:#0f1720;
-    --card:#16212f;
-    --green:#244c37;
-    --gold:#d4b46f;
-    --text:#ffffff;
+
+:root {
+    --bg: #0f1720;
+    --card: #192738;
+    --green: #244c37;
+    --green-light: #35704d;
+    --gold: #d4b46f;
+    --gold-light: #fff0b9;
+    --text: #ffffff;
+    --muted: #c3d0db;
 }
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-body{
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
 
-    background:
-    radial-gradient(
-    circle at top,
-    #223654,
-    #0f1720 70%
-    );
-
-    color:white;
+    color: var(--text);
 
     font-family:
-    -apple-system,
-    BlinkMacSystemFont,
-    sans-serif;
-
-    min-height:100vh;
-
-    overflow-x:hidden;
-}
-
-.hero{
-
-    text-align:center;
-
-    padding:40px 20px 30px;
-}
-
-.badge{
-
-    display:inline-block;
-
-    padding:8px 16px;
-
-    border-radius:999px;
-
-    color:var(--gold);
-
-    border:1px solid rgba(212,180,111,.4);
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
 
     background:
-    rgba(212,180,111,.1);
+        radial-gradient(
+            ellipse at top,
+            #29415e 0%,
+            #172638 40%,
+            #0f1720 80%
+        );
 }
 
-.hero h1{
+/* =====================================
+   EN-TETE
+===================================== */
 
-    margin-top:18px;
-
-    font-size:2.4rem;
+.hero {
+    position: relative;
+    text-align: center;
+    padding: 55px 20px 35px;
 }
 
-.hero p{
+.badge {
+    display: inline-block;
 
-    margin-top:10px;
+    padding: 9px 20px;
 
-    color:#c3d0db;
+    border-radius: 999px;
+
+    color: var(--gold-light);
+
+    border: 1px solid rgba(212,180,111,.45);
+
+    background: rgba(212,180,111,.10);
+
+    font-size: .9rem;
+    letter-spacing: 1px;
+
+    box-shadow: 0 0 25px rgba(212,180,111,.08);
 }
 
-.progress-container{
+.hero h1 {
+    margin-top: 22px;
 
-    max-width:500px;
+    font-family: Georgia, serif;
 
-    margin:auto;
+    font-size: clamp(2.2rem, 7vw, 3.6rem);
 
-    padding:0 20px 20px;
+    font-weight: 500;
+
+    color: var(--gold-light);
+
+    text-shadow: 0 4px 25px rgba(212,180,111,.2);
 }
 
-.progress-text{
+.subtitle {
+    margin-top: 15px;
 
-    text-align:center;
+    color: var(--muted);
 
-    margin-bottom:10px;
-
-    color:#d4b46f;
+    font-size: 1.05rem;
 }
 
-.progress-bar{
+.hero-note {
+    margin-top: 12px;
 
-    height:10px;
+    color: var(--gold);
 
-    background:#22354f;
+    font-family: Georgia, serif;
 
-    border-radius:20px;
-
-    overflow:hidden;
+    font-style: italic;
 }
 
-#progressFill{
+/* =====================================
+   PROGRESSION
+===================================== */
 
-    width:0;
+.progress-container {
+    width: 100%;
+    max-width: 500px;
 
-    height:100%;
+    margin: 0 auto;
+
+    padding: 15px 25px 25px;
+}
+
+.progress-text {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 6px;
+
+    margin-bottom: 12px;
+
+    color: var(--gold-light);
+
+    font-size: .95rem;
+}
+
+#openedCount {
+    font-weight: 800;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 11px;
+
+    overflow: hidden;
+
+    border-radius: 20px;
+
+    background: #263b52;
+
+    box-shadow: inset 0 2px 5px rgba(0,0,0,.3);
+}
+
+#progressFill {
+    width: 0;
+    height: 100%;
+
+    border-radius: 20px;
 
     background:
-    linear-gradient(
-    90deg,
-    #d4b46f,
-    #fff0b9
-    );
-
-    transition:.5s;
-}
-
-.calendar{
-
-    display:grid;
-
-    grid-template-columns:
-    repeat(2,1fr);
-
-    gap:16px;
-
-    padding:20px;
-
-    max-width:500px;
-
-    margin:auto;
-}
-
-.day{
-
-    aspect-ratio:1;
-
-    position:relative;
-
-    border-radius:28px;
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    font-size:2rem;
-
-    font-weight:700;
-
-    cursor:pointer;
-
-    background:
-    linear-gradient(
-    145deg,
-    #1f344a,
-    #16212f
-    );
-
-    border:
-    1px solid rgba(255,255,255,.05);
-
-    box-shadow:
-    0 10px 30px rgba(0,0,0,.3);
-
-    transition:.3s;
-}
-
-.day:active{
-
-    transform:scale(.95);
-}
-
-.day::before{
-
-    content:"";
-
-    position:absolute;
-
-    width:16px;
-
-    height:100%;
-
-    background:var(--gold);
-}
-
-.day::after{
-
-    content:"";
-
-    position:absolute;
-
-    width:100%;
-
-    height:16px;
-
-    background:var(--gold);
-}
-
-.day.locked{
-
-    opacity:.3;
-}
-
-.day.opened{
-
-    background:
-    linear-gradient(
-    135deg,
-    #244c37,
-    #35704d
-    );
-}
-
-.modal{
-
-    display:none;
-
-    position:fixed;
-
-    inset:0;
-
-    background:
-    rgba(0,0,0,.7);
-
-    align-items:center;
-
-    justify-content:center;
-
-    padding:20px;
-
-    z-index:100;
-}
-
-.card{
-
-    width:100%;
-    max-width:420px;
-
-    background:#16212f;
-
-    border-radius:32px;
-
-    text-align:center;
-
-    padding:30px;
-
-    border:
-    1px solid rgba(212,180,111,.4);
-
-    animation:pop .4s;
-}
-
-@keyframes pop{
-
-    from{
-        opacity:0;
-        transform:scale(.8);
-    }
-
-    to{
-        opacity:1;
-        transform:scale(1);
-    }
-}
-
-.gift-icon{
-
-    font-size:4rem;
-}
-
-.message{
-
-    margin-top:20px;
-
-    line-height:1.7;
-
-    font-size:1.1rem;
-}
-
-button{
-
-    margin-top:25px;
-
-    border:none;
-
-    padding:14px 28px;
-
-    border-radius:50px;
-
-    cursor:pointer;
-
-    background:
-    linear-gradient(
-    135deg,
-    #d4b46f,
-    #e9cd8a
-    );
-}
-
-.snowflake{
-
-    position:fixed;
-
-    top:-20px;
-
-    color:white;
-
-    pointer-events:none;
-
-    z-index:0;
-
-    animation:snow linear forwards;
-}
-
-@keyframes snow{
-
-    to{
-        transform:
-        translateY(110vh);
-    }
-}
-
-.spark{
-
-    position:fixed;
-
-    width:8px;
-
-    height:8px;
-
-    border-radius:50%;
-
-    background:#ffd700;
-
-    pointer-events:none;
-
-    animation:spark 1.5s forwards;
-}
-
-@keyframes spark{
-
-    to{
-
-        transform:
-        translate(
-        var(--x),
-        var(--y)
+        linear-gradient(
+            90deg,
+            #b8954f,
+            #fff0b9
         );
 
-        opacity:0;
+    box-shadow: 0 0 15px rgba(212,180,111,.5);
+
+    transition: width .6s ease;
+}
+
+#progressMessage {
+    margin-top: 12px;
+
+    text-align: center;
+
+    color: var(--muted);
+
+    font-size: .85rem;
+}
+
+/* =====================================
+   CALENDRIER
+===================================== */
+
+.calendar {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 15px;
+
+    width: 100%;
+    max-width: 650px;
+
+    margin: auto;
+
+    padding: 20px;
+}
+
+/* Cadeaux */
+
+.day {
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    aspect-ratio: 1;
+
+    min-width: 0;
+
+    border-radius: 19px;
+
+    border: 1px solid rgba(255,255,255,.09);
+
+    color: white;
+
+    background:
+        linear-gradient(
+            145deg,
+            #263e57,
+            #162638
+        );
+
+    box-shadow:
+        0 9px 25px rgba(0,0,0,.3);
+
+    cursor: pointer;
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        background .25s ease;
+
+    animation: appear .5s both;
+}
+
+.day::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+
+    width: 9px;
+
+    background: rgba(212,180,111,.75);
+
+    opacity: .8;
+}
+
+.day::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    right: 0;
+
+    height: 9px;
+
+    background: rgba(212,180,111,.75);
+
+    opacity: .8;
+}
+
+.day-number,
+.day-icon {
+    position: relative;
+
+    z-index: 1;
+}
+
+.day-number {
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.day-icon {
+    font-size: 1.3rem;
+}
+
+/* Cadeaux accessibles */
+
+.day.available {
+    border-color: rgba(212,180,111,.25);
+}
+
+.day.available:hover {
+    transform: translateY(-5px) scale(1.03);
+
+    box-shadow:
+        0 15px 35px rgba(0,0,0,.4),
+        0 0 20px rgba(212,180,111,.12);
+}
+
+.day.available:active {
+    transform: scale(.95);
+}
+
+/* Cadeaux verrouillés */
+
+.day.locked {
+    cursor: not-allowed;
+
+    opacity: .48;
+
+    filter: saturate(.55);
+
+    background:
+        linear-gradient(
+            145deg,
+            #1a2836,
+            #111c28
+        );
+}
+
+.day.locked::before,
+.day.locked::after {
+    opacity: .35;
+}
+
+/* Cadeaux ouverts */
+
+.day.opened {
+    background:
+        linear-gradient(
+            145deg,
+            #35704d,
+            #1d4933
+        );
+
+    border-color: rgba(212,180,111,.4);
+
+    box-shadow:
+        0 8px 25px rgba(0,0,0,.25),
+        0 0 15px rgba(53,112,77,.2);
+}
+
+.day.opened::before,
+.day.opened::after {
+    background: var(--gold-light);
+}
+
+/* =====================================
+   FENETRE CADEAU
+===================================== */
+
+.modal {
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 100;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(0,0,0,.78);
+
+    backdrop-filter: blur(7px);
+}
+
+.modal[aria-hidden="true"] {
+    display: none;
+}
+
+.card {
+    width: 100%;
+    max-width: 420px;
+
+    padding: 35px 25px;
+
+    text-align: center;
+
+    border-radius: 30px;
+
+    border: 1px solid rgba(212,180,111,.5);
+
+    background:
+        radial-gradient(
+            circle at top,
+            #263b52,
+            #16212f 75%
+        );
+
+    box-shadow:
+        0 20px 70px rgba(0,0,0,.5),
+        0 0 35px rgba(212,180,111,.1);
+
+    animation: pop .4s ease;
+}
+
+.gift-icon {
+    font-size: 4.5rem;
+
+    margin-bottom: 15px;
+
+    animation: giftBounce 1.5s ease infinite;
+}
+
+.modal-date {
+    color: var(--gold);
+
+    font-size: .85rem;
+
+    letter-spacing: 1px;
+}
+
+.card h2 {
+    margin-top: 15px;
+
+    font-family: Georgia, serif;
+
+    font-size: 1.8rem;
+
+    color: var(--gold-light);
+}
+
+.message {
+    margin-top: 22px;
+
+    line-height: 1.7;
+
+    font-size: 1.15rem;
+
+    color: white;
+}
+
+button {
+    font-family: inherit;
+}
+
+.card button {
+    margin-top: 28px;
+
+    padding: 14px 30px;
+
+    border: none;
+
+    border-radius: 50px;
+
+    color: #17212b;
+
+    font-size: 1rem;
+
+    font-weight: 700;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--gold),
+            var(--gold-light)
+        );
+
+    cursor: pointer;
+
+    transition: transform .2s ease;
+}
+
+.card button:hover {
+    transform: scale(1.05);
+}
+
+/* =====================================
+   MESSAGE VERROUILLE
+===================================== */
+
+.toast {
+    position: fixed;
+
+    z-index: 200;
+
+    bottom: 25px;
+
+    left: 50%;
+
+    width: max-content;
+    max-width: calc(100% - 40px);
+
+    padding: 15px 22px;
+
+    border: 1px solid rgba(212,180,111,.5);
+
+    border-radius: 50px;
+
+    color: var(--gold-light);
+
+    background: #192738;
+
+    box-shadow: 0 8px 30px rgba(0,0,0,.4);
+
+    text-align: center;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transform: translate(-50%, 20px);
+
+    transition: .3s ease;
+}
+
+.toast.visible {
+    opacity: 1;
+
+    transform: translate(-50%, 0);
+}
+
+/* =====================================
+   NEIGE
+===================================== */
+
+#snow-container {
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    overflow: hidden;
+
+    z-index: 0;
+}
+
+.snowflake {
+    position: fixed;
+
+    top: -25px;
+
+    z-index: 1;
+
+    color: white;
+
+    pointer-events: none;
+
+    opacity: .8;
+
+    animation: snow linear forwards;
+}
+
+@keyframes snow {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+
+        opacity: .1;
+    }
+}
+
+/* =====================================
+   EXPLOSIONS
+===================================== */
+
+.spark {
+    position: fixed;
+
+    z-index: 150;
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: var(--gold-light);
+
+    pointer-events: none;
+
+    box-shadow: 0 0 10px var(--gold);
+
+    animation: spark 1.5s ease-out forwards;
+}
+
+@keyframes spark {
+    to {
+        transform: translate(var(--x), var(--y)) scale(.1);
+
+        opacity: 0;
+    }
+}
+
+/* =====================================
+   ANIMATIONS
+===================================== */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+}
+
+@keyframes pop {
+    from {
+        opacity: 0;
+
+        transform: scale(.8);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: scale(1);
+    }
+}
+
+@keyframes giftBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+/* =====================================
+   PIED DE PAGE
+===================================== */
+
+.footer-message {
+    padding: 35px 15px 45px;
+
+    text-align: center;
+
+    font-family: Georgia, serif;
+
+    font-style: italic;
+
+    color: var(--gold);
+
+    opacity: .85;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (min-width: 600px) {
+    .calendar {
+        grid-template-columns: repeat(4, 1fr);
+
+        gap: 20px;
+    }
+
+    .day {
+        border-radius: 23px;
+    }
+}
+
+@media (min-width: 850px) {
+    .calendar {
+        grid-template-columns: repeat(6, 1fr);
+    }
+}
+
+@media (max-width: 400px) {
+    .calendar {
+        gap: 10px;
+
+        padding: 15px;
+    }
+
+    .day {
+        border-radius: 15px;
+    }
+
+    .day-number {
+        font-size: 1.25rem;
+    }
+
+    .day-icon {
+        font-size: 1.1rem;
+    }
+
+    .hero {
+        padding-top: 40px;
+    }
+}
+
+/* =====================================
+   ACCESSIBILITE
+===================================== */
+
+.day:focus-visible,
+.card button:focus-visible {
+    outline: 3px solid var(--gold-light);
+
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        scroll-behavior: auto !important;
+
+        transition-duration: .01ms !important;
     }
 }
