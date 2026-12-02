@@ -1,4 +1,3 @@
-
 :root {
     --bg: #0f1720;
     --card: #192738;
@@ -19,82 +18,63 @@
 body {
     min-height: 100vh;
     overflow-x: hidden;
-
     color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: radial-gradient(ellipse at top, #29415e 0%, #172638 40%, #0f1720 80%);
+    background-color: var(--bg);
+    background-attachment: fixed;
+}
 
-    font-family:
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        sans-serif;
+body.modal-open {
+    overflow: hidden;
+}
 
-    background:
-        radial-gradient(
-            ellipse at top,
-            #29415e 0%,
-            #172638 40%,
-            #0f1720 80%
-        );
+header,
+main {
+    position: relative;
+    z-index: 2;
 }
 
 /* =====================================
-   EN-TETE
+   EN-TÊTE
 ===================================== */
 
 .hero {
-    position: relative;
     text-align: center;
     padding: 55px 20px 35px;
 }
 
 .badge {
     display: inline-block;
-
     padding: 9px 20px;
-
     border-radius: 999px;
-
     color: var(--gold-light);
-
-    border: 1px solid rgba(212,180,111,.45);
-
-    background: rgba(212,180,111,.10);
-
+    border: 1px solid rgba(212, 180, 111, .45);
+    background: rgba(212, 180, 111, .10);
     font-size: .9rem;
     letter-spacing: 1px;
-
-    box-shadow: 0 0 25px rgba(212,180,111,.08);
+    box-shadow: 0 0 25px rgba(212, 180, 111, .08);
 }
 
 .hero h1 {
     margin-top: 22px;
-
     font-family: Georgia, serif;
-
     font-size: clamp(2.2rem, 7vw, 3.6rem);
-
     font-weight: 500;
-
     color: var(--gold-light);
-
-    text-shadow: 0 4px 25px rgba(212,180,111,.2);
+    text-shadow: 0 4px 25px rgba(212, 180, 111, .2);
 }
 
 .subtitle {
     margin-top: 15px;
-
     color: var(--muted);
-
     font-size: 1.05rem;
 }
 
 .hero-note {
     margin-top: 12px;
-
     color: var(--gold);
-
     font-family: Georgia, serif;
-
     font-style: italic;
 }
 
@@ -105,24 +85,17 @@ body {
 .progress-container {
     width: 100%;
     max-width: 500px;
-
     margin: 0 auto;
-
     padding: 15px 25px 25px;
 }
 
 .progress-text {
     display: flex;
-
     justify-content: center;
     align-items: center;
-
     gap: 6px;
-
     margin-bottom: 12px;
-
     color: var(--gold-light);
-
     font-size: .95rem;
 }
 
@@ -133,41 +106,25 @@ body {
 .progress-bar {
     width: 100%;
     height: 11px;
-
     overflow: hidden;
-
     border-radius: 20px;
-
     background: #263b52;
-
-    box-shadow: inset 0 2px 5px rgba(0,0,0,.3);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, .3);
 }
 
 #progressFill {
     width: 0;
     height: 100%;
-
     border-radius: 20px;
-
-    background:
-        linear-gradient(
-            90deg,
-            #b8954f,
-            #fff0b9
-        );
-
-    box-shadow: 0 0 15px rgba(212,180,111,.5);
-
+    background: linear-gradient(90deg, #b8954f, #fff0b9);
+    box-shadow: 0 0 15px rgba(212, 180, 111, .5);
     transition: width .6s ease;
 }
 
 #progressMessage {
     margin-top: 12px;
-
     text-align: center;
-
     color: var(--muted);
-
     font-size: .85rem;
 }
 
@@ -177,142 +134,105 @@ body {
 
 .calendar {
     display: grid;
-
     grid-template-columns: repeat(4, 1fr);
-
     gap: 15px;
-
     width: 100%;
     max-width: 650px;
-
     margin: auto;
-
     padding: 20px;
 }
 
-/* Cadeaux */
+button {
+    font-family: inherit;
+}
+
+/* Case de base */
 
 .day {
     position: relative;
-
+    overflow: hidden;
     display: flex;
-
     flex-direction: column;
-
     align-items: center;
     justify-content: center;
-
     gap: 7px;
-
     aspect-ratio: 1;
-
     min-width: 0;
-
     border-radius: 19px;
-
-    border: 1px solid rgba(255,255,255,.09);
-
+    border: 1px solid rgba(255, 255, 255, .09);
     color: white;
-
-    background:
-        linear-gradient(
-            145deg,
-            #263e57,
-            #162638
-        );
-
-    box-shadow:
-        0 9px 25px rgba(0,0,0,.3);
-
+    background: linear-gradient(145deg, #263e57, #162638);
+    box-shadow: 0 9px 25px rgba(0, 0, 0, .3);
     cursor: pointer;
-
-    transition:
-        transform .25s ease,
-        box-shadow .25s ease,
-        background .25s ease;
-
+    transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
     animation: appear .5s both;
+    -webkit-tap-highlight-color: transparent;
 }
 
+/* Ruban vertical */
 .day::before {
     content: "";
-
     position: absolute;
-
     top: 0;
     bottom: 0;
-
+    left: 50%;
     width: 9px;
-
-    background: rgba(212,180,111,.75);
-
+    transform: translateX(-50%);
+    background: rgba(212, 180, 111, .75);
     opacity: .8;
 }
 
+/* Ruban horizontal */
 .day::after {
     content: "";
-
     position: absolute;
-
     left: 0;
     right: 0;
-
+    top: 50%;
     height: 9px;
-
-    background: rgba(212,180,111,.75);
-
+    transform: translateY(-50%);
+    background: rgba(212, 180, 111, .75);
     opacity: .8;
 }
 
 .day-number,
 .day-icon {
     position: relative;
-
     z-index: 1;
 }
 
 .day-number {
     font-size: 1.5rem;
     font-weight: 800;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, .6);
 }
 
 .day-icon {
     font-size: 1.3rem;
 }
 
-/* Cadeaux accessibles */
+/* Disponible */
 
 .day.available {
-    border-color: rgba(212,180,111,.25);
+    border-color: rgba(212, 180, 111, .25);
 }
 
 .day.available:hover {
     transform: translateY(-5px) scale(1.03);
-
-    box-shadow:
-        0 15px 35px rgba(0,0,0,.4),
-        0 0 20px rgba(212,180,111,.12);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, .4), 0 0 20px rgba(212, 180, 111, .12);
 }
 
 .day.available:active {
     transform: scale(.95);
 }
 
-/* Cadeaux verrouillés */
+/* Verrouillé */
 
 .day.locked {
     cursor: not-allowed;
-
     opacity: .48;
-
     filter: saturate(.55);
-
-    background:
-        linear-gradient(
-            145deg,
-            #1a2836,
-            #111c28
-        );
+    background: linear-gradient(145deg, #1a2836, #111c28);
 }
 
 .day.locked::before,
@@ -320,21 +240,16 @@ body {
     opacity: .35;
 }
 
-/* Cadeaux ouverts */
+.day.locked:active {
+    animation: shake .35s ease;
+}
+
+/* Ouvert */
 
 .day.opened {
-    background:
-        linear-gradient(
-            145deg,
-            #35704d,
-            #1d4933
-        );
-
-    border-color: rgba(212,180,111,.4);
-
-    box-shadow:
-        0 8px 25px rgba(0,0,0,.25),
-        0 0 15px rgba(53,112,77,.2);
+    background: linear-gradient(145deg, #35704d, #1d4933);
+    border-color: rgba(212, 180, 111, .4);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .25), 0 0 15px rgba(53, 112, 77, .2);
 }
 
 .day.opened::before,
@@ -342,123 +257,79 @@ body {
     background: var(--gold-light);
 }
 
+.day.opened:hover {
+    transform: translateY(-3px);
+}
+
 /* =====================================
-   FENETRE CADEAU
+   FENÊTRE CADEAU
 ===================================== */
 
 .modal {
     display: none;
-
     position: fixed;
-
     inset: 0;
-
     z-index: 100;
-
     align-items: center;
     justify-content: center;
-
     padding: 20px;
-
-    background: rgba(0,0,0,.78);
-
+    background: rgba(0, 0, 0, .78);
+    -webkit-backdrop-filter: blur(7px);
     backdrop-filter: blur(7px);
 }
 
-.modal[aria-hidden="true"] {
-    display: none;
+.modal.open {
+    display: flex;
 }
 
 .card {
     width: 100%;
     max-width: 420px;
-
     padding: 35px 25px;
-
     text-align: center;
-
     border-radius: 30px;
-
-    border: 1px solid rgba(212,180,111,.5);
-
-    background:
-        radial-gradient(
-            circle at top,
-            #263b52,
-            #16212f 75%
-        );
-
-    box-shadow:
-        0 20px 70px rgba(0,0,0,.5),
-        0 0 35px rgba(212,180,111,.1);
-
+    border: 1px solid rgba(212, 180, 111, .5);
+    background: radial-gradient(circle at top, #263b52, #16212f 75%);
+    box-shadow: 0 20px 70px rgba(0, 0, 0, .5), 0 0 35px rgba(212, 180, 111, .1);
     animation: pop .4s ease;
 }
 
 .gift-icon {
     font-size: 4.5rem;
-
     margin-bottom: 15px;
-
     animation: giftBounce 1.5s ease infinite;
 }
 
 .modal-date {
     color: var(--gold);
-
     font-size: .85rem;
-
     letter-spacing: 1px;
 }
 
 .card h2 {
     margin-top: 15px;
-
     font-family: Georgia, serif;
-
     font-size: 1.8rem;
-
     color: var(--gold-light);
 }
 
 .message {
     margin-top: 22px;
-
     line-height: 1.7;
-
     font-size: 1.15rem;
-
     color: white;
-}
-
-button {
-    font-family: inherit;
 }
 
 .card button {
     margin-top: 28px;
-
     padding: 14px 30px;
-
     border: none;
-
     border-radius: 50px;
-
     color: #17212b;
-
     font-size: 1rem;
-
     font-weight: 700;
-
-    background:
-        linear-gradient(
-            135deg,
-            var(--gold),
-            var(--gold-light)
-        );
-
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
     cursor: pointer;
-
     transition: transform .2s ease;
 }
 
@@ -467,47 +338,31 @@ button {
 }
 
 /* =====================================
-   MESSAGE VERROUILLE
+   MESSAGE « VERROUILLÉ »
 ===================================== */
 
 .toast {
     position: fixed;
-
     z-index: 200;
-
     bottom: 25px;
-
     left: 50%;
-
     width: max-content;
     max-width: calc(100% - 40px);
-
     padding: 15px 22px;
-
-    border: 1px solid rgba(212,180,111,.5);
-
-    border-radius: 50px;
-
+    border: 1px solid rgba(212, 180, 111, .5);
+    border-radius: 30px;
     color: var(--gold-light);
-
     background: #192738;
-
-    box-shadow: 0 8px 30px rgba(0,0,0,.4);
-
+    box-shadow: 0 8px 30px rgba(0, 0, 0, .4);
     text-align: center;
-
     opacity: 0;
-
     pointer-events: none;
-
     transform: translate(-50%, 20px);
-
-    transition: .3s ease;
+    transition: opacity .3s ease, transform .3s ease;
 }
 
 .toast.visible {
     opacity: 1;
-
     transform: translate(-50%, 0);
 }
 
@@ -515,69 +370,42 @@ button {
    NEIGE
 ===================================== */
 
-#snow-container {
-    position: fixed;
-
-    inset: 0;
-
-    pointer-events: none;
-
-    overflow: hidden;
-
-    z-index: 0;
-}
-
 .snowflake {
     position: fixed;
-
     top: -25px;
-
     z-index: 1;
-
     color: white;
-
     pointer-events: none;
-
     opacity: .8;
-
     animation: snow linear forwards;
 }
 
 @keyframes snow {
     to {
         transform: translateY(110vh) rotate(360deg);
-
         opacity: .1;
     }
 }
 
 /* =====================================
-   EXPLOSIONS
+   ÉTINCELLES
 ===================================== */
 
 .spark {
     position: fixed;
-
     z-index: 150;
-
     width: 7px;
     height: 7px;
-
     border-radius: 50%;
-
     background: var(--gold-light);
-
     pointer-events: none;
-
     box-shadow: 0 0 10px var(--gold);
-
     animation: spark 1.5s ease-out forwards;
 }
 
 @keyframes spark {
     to {
         transform: translate(var(--x), var(--y)) scale(.1);
-
         opacity: 0;
     }
 }
@@ -589,13 +417,10 @@ button {
 @keyframes appear {
     from {
         opacity: 0;
-
         transform: translateY(20px);
     }
-
     to {
         opacity: 1;
-
         transform: translateY(0);
     }
 }
@@ -603,25 +428,23 @@ button {
 @keyframes pop {
     from {
         opacity: 0;
-
         transform: scale(.8);
     }
-
     to {
         opacity: 1;
-
         transform: scale(1);
     }
 }
 
 @keyframes giftBounce {
-    0%, 100% {
-        transform: translateY(0);
-    }
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
 
-    50% {
-        transform: translateY(-7px);
-    }
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    75% { transform: translateX(4px); }
 }
 
 /* =====================================
@@ -630,15 +453,10 @@ button {
 
 .footer-message {
     padding: 35px 15px 45px;
-
     text-align: center;
-
     font-family: Georgia, serif;
-
     font-style: italic;
-
     color: var(--gold);
-
     opacity: .85;
 }
 
@@ -648,8 +466,6 @@ button {
 
 @media (min-width: 600px) {
     .calendar {
-        grid-template-columns: repeat(4, 1fr);
-
         gap: 20px;
     }
 
@@ -661,13 +477,13 @@ button {
 @media (min-width: 850px) {
     .calendar {
         grid-template-columns: repeat(6, 1fr);
+        max-width: 800px;
     }
 }
 
 @media (max-width: 400px) {
     .calendar {
         gap: 10px;
-
         padding: 15px;
     }
 
@@ -689,13 +505,12 @@ button {
 }
 
 /* =====================================
-   ACCESSIBILITE
+   ACCESSIBILITÉ
 ===================================== */
 
 .day:focus-visible,
 .card button:focus-visible {
     outline: 3px solid var(--gold-light);
-
     outline-offset: 4px;
 }
 
@@ -704,11 +519,8 @@ button {
     *::before,
     *::after {
         animation-duration: .01ms !important;
-
         animation-iteration-count: 1 !important;
-
         scroll-behavior: auto !important;
-
         transition-duration: .01ms !important;
     }
 }
