@@ -41,20 +41,36 @@ let lastFocused = null;
 // =====================================
 // Utilise la date de l'appareil (heure locale).
 
-function getCurrentAdventDay() {
-    const now = new Date();
-    const year = now.getFullYear();
+// Chaque case N s'ouvre le N décembre 2026 à 00h00 (heure locale).
+// Case N ouvrable  <=>  maintenant >= N décembre 2026 00:00
 
-    if (year < CALENDAR_YEAR) return 0;            // avant 2026 : tout est fermé
-    if (year > CALENDAR_YEAR) return TOTAL_DAYS;   // après 2026 : tout est ouvert
-    if (now.getMonth() < 11) return 0;             // avant décembre
-
-    return Math.min(now.getDate(), TOTAL_DAYS);    // décembre : jusqu'à aujourd'hui
+function getUnlockDate(day) {
+    return new Date(CALENDAR_YEAR, 11, day, 0, 0, 0, 0); // mois 11 = décembre
 }
 
 function isUnlocked(day) {
-    return Number.isInteger(day) && day >= 1 && day <= getCurrentAdventDay();
+    return (
+        Number.isInteger(day) &&
+        day >= 1 &&
+        day <= TOTAL_DAYS &&
+        Date.now() >= getUnlockDate(day).getTime()
+    );
 }
+
+// Nombre de cases ouvrables aujourd'hui (sert à détecter le changement de jour)
+function getCurrentAdventDay() {
+    let count = 0;
+    for (let day = 1; day <= TOTAL_DAYS; day++) {
+        if (isUnlocked(day)) count++;
+    }
+    return count;
+}
+
+// Aide au diagnostic : visible dans la console du navigateur (F12)
+console.log(
+    "[Calendrier] Date de l'appareil :", new Date().toString(),
+    "| Cases ouvrables :", getCurrentAdventDay()
+);
 
 // =====================================
 // STOCKAGE
