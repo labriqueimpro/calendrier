@@ -49,21 +49,12 @@ function getUnlockDate(day) {
 }
 
 function isUnlocked(day) {
-    return (
-        Number.isInteger(day) &&
-        day >= 1 &&
-        day <= TOTAL_DAYS &&
-        Date.now() >= getUnlockDate(day).getTime()
-    );
+    const today = new Date().getDate();
+    return day <= today;
 }
 
-// Nombre de cases ouvrables aujourd'hui (sert à détecter le changement de jour)
 function getCurrentAdventDay() {
-    let count = 0;
-    for (let day = 1; day <= TOTAL_DAYS; day++) {
-        if (isUnlocked(day)) count++;
-    }
-    return count;
+    return Math.min(new Date().getDate(), TOTAL_DAYS);
 }
 
 // Aide au diagnostic : visible dans la console du navigateur (F12)
