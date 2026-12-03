@@ -45,7 +45,7 @@ let lastFocused = null;
 // Case N ouvrable  <=>  maintenant >= N décembre 2026 00:00
 
 function getUnlockDate(day) {
-    return new Date(CALENDAR_YEAR, 11, day, 0, 0, 0, 0); // mois 11 = décembre
+    return new Date(CALENDAR_YEAR, 12, day, 0, 0, 0, 0); // mois 12 = décembre
 }
 
 function isUnlocked(day) {
